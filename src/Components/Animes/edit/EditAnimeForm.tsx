@@ -7,15 +7,16 @@ import FormErrorMessage from '@/Components/forms/FormErrorMessage'
 import { updateAnime } from '@/lib/actions/animeActions'
 import TextArea from '@/Components/forms/TextArea'
 import { Select } from '@/Components/forms/Select'
-import { animeIsFinishedOptions, animeRateOptions } from '@/lib/consts'
+import { animeIsFinishedOptions, animeIsWatchedOptions, animeRateOptions } from '@/lib/consts'
 import EditRateValueInput from './EditRateValueInput'
 import { useId, useState, useEffect } from 'react'
 import { RateSelect } from './RateSelect'
 import AnimeSearchInput from '../AnimeTitleSelectionInput'
 import SubmitButton from '@/Components/forms/SubmitButton'
 import { useSearchParams } from 'next/navigation'
+import WatchDatesHistory from '@/Components/forms/WatchDatesHistory'
 
-export default function EditAnimeForm({ id, title, poster, rate, description, isFinished, onSuccess }: AnimeUpdateType & { onSuccess?: () => void }) {
+export default function EditAnimeForm({ id, title, poster, rate, description, isFinished, isWatched, watchedAt, onSuccess }: AnimeUpdateType & { onSuccess?: () => void }) {
   const searchParams = useSearchParams();
   const params = new URLSearchParams(searchParams);
   const updateAnimeWithID = updateAnime.bind(null, id, params.toString())
@@ -27,6 +28,8 @@ export default function EditAnimeForm({ id, title, poster, rate, description, is
       rate: [],
       description: [],
       isFinished: [],
+      isWatched: [],
+      watchedAt: [],
       external: [],
     },
   }
@@ -129,14 +132,36 @@ export default function EditAnimeForm({ id, title, poster, rate, description, is
             <FormErrorMessage id='anime-rate-error' errors={state?.errors?.rate} />
           </div>
 
-          <div className='flex flex-col items-center animate-appear-fast'>
-            <Select
-              options={Object.values(animeIsFinishedOptions)}
-              defaultValue={isFinished ? animeIsFinishedOptions.finished : animeIsFinishedOptions.notFinished}
-              describedBy='anime-isfinished-error'
-              name='anime-isfinished'
+          <div className='flex flex-col sm:flex-row items-center justify-center gap-4 animate-appear-fast'>
+            <div className='flex flex-col items-center'>
+              <span className='text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold'>Emission Status</span>
+              <Select
+                options={Object.values(animeIsFinishedOptions)}
+                defaultValue={isFinished ? animeIsFinishedOptions.finished : animeIsFinishedOptions.notFinished}
+                describedBy='anime-isfinished-error'
+                name='anime-isfinished'
+              />
+              <FormErrorMessage id='anime-isfinished-error' errors={state?.errors?.isFinished} />
+            </div>
+
+            <div className='flex flex-col items-center'>
+              <span className='text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold'>Your Watch Status</span>
+              <Select
+                options={Object.values(animeIsWatchedOptions)}
+                defaultValue={isWatched ? animeIsWatchedOptions.watched : animeIsWatchedOptions.notWatched}
+                describedBy='anime-iswatched-error'
+                name='anime-iswatched'
+              />
+              <FormErrorMessage id='anime-iswatched-error' errors={state?.errors?.isWatched} />
+            </div>
+          </div>
+
+          <div className='animate-appear-fast'>
+            <WatchDatesHistory
+              name='anime-watched-at'
+              defaultDates={watchedAt || []}
+              type='anime'
             />
-            <FormErrorMessage id='anime-isfinished-error' errors={state?.errors?.isFinished} />
           </div>
 
           <div className='w-full h-max animate-appear-fast'>

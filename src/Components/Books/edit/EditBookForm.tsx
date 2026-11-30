@@ -13,8 +13,9 @@ import { bookRateOptions } from '@/lib/consts'
 import { RateSelect } from '@/Components/Animes/edit/RateSelect'
 import { useState } from 'react'
 import BookTitleSelectionInput from '@/Components/Books/BookTitleSelectionInput'
+import WatchDatesHistory from '@/Components/forms/WatchDatesHistory'
 
-export default function EditBookForm({ id, title, poster, rate, description, onSuccess }: BookUpdateType & { onSuccess?: () => void }) {
+export default function EditBookForm({ id, title, poster, rate, description, readAt, onSuccess }: BookUpdateType & { onSuccess?: () => void }) {
   const updateBookWithID = updateBook.bind(null, id)
   const initialState = {
     message: '',
@@ -75,6 +76,14 @@ export default function EditBookForm({ id, title, poster, rate, description, onS
               type='book'
             />
             <FormErrorMessage id='book-rate-error' errors={state?.errors?.rate} />
+          </div>
+
+          <div className='animate-appear-fast'>
+            <WatchDatesHistory
+              name='book-read-at'
+              defaultDates={readAt || []}
+              type='book'
+            />
           </div>
 
           <div className='w-full h-max animate-appear-fast'>

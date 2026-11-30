@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { AnimeRate, AnimeResponseType, AnimeType, AnimeState, AnimeListState, AnimeToShowType } from '../definitions'
 import { redirect } from 'next/navigation'
 import { CreateAnimeFormSchema } from '../schemas'
-import { animeIsFinishedOptions, APIstring } from '../consts'
+import { animeIsFinishedOptions, animeIsWatchedOptions, APIstring } from '../consts'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/app/api/auth/[...nextauth]/route'
 
@@ -26,6 +26,8 @@ export const getAnimes = async (): Promise<AnimeToShowType[] | null> => {
       createdAt: anime.createdAt,
       description: anime.description,
       isFinished: anime.isFinished,
+      isWatched: anime.isWatched ?? false,
+      watchedAt: anime.watchedAt || [],
       averageRate: anime.averageRate,
       seasons: anime.rate.length
     }))
@@ -58,6 +60,8 @@ export const getAnimeByID = async ({ id }: { id: string }): Promise<AnimeType | 
       })),
       description: anime.description,
       isFinished: anime.isFinished,
+      isWatched: anime.isWatched ?? false,
+      watchedAt: anime.watchedAt || [],
       averageRate: anime.averageRate
     }
   } catch (err) {
@@ -71,6 +75,10 @@ export async function createAnime(searchParams: string, prevState: AnimeState, f
   const email = session?.user?.email
 
   const rates = formData.getAll('anime-rate')
+  const watchedDates = formData.getAll('anime-watched-at')
+    .map(d => d.toString().trim())
+    .filter(Boolean)
+
   const validatedFields = CreateAnimeFormSchema.safeParse({
     title: formData.get('anime-title'),
     poster: formData.get('anime-poster'),
@@ -79,7 +87,9 @@ export async function createAnime(searchParams: string, prevState: AnimeState, f
       value: formData.getAll('anime-rate-value')[index]
     })),
     description: formData.get('anime-description'),
-    isFinished: formData.get('anime-isfinished') === animeIsFinishedOptions.finished
+    isFinished: formData.get('anime-isfinished') === animeIsFinishedOptions.finished,
+    isWatched: formData.get('anime-iswatched') === animeIsWatchedOptions.watched,
+    watchedAt: watchedDates
   })
 
   console.log(validatedFields)
@@ -116,6 +126,8 @@ export async function createAnime(searchParams: string, prevState: AnimeState, f
           rate: [],
           description: [],
           isFinished: [],
+          isWatched: [],
+          watchedAt: [],
           external: [newAnime.errorMessage]
         },
         message: newAnime.errorMessage
@@ -130,6 +142,8 @@ export async function createAnime(searchParams: string, prevState: AnimeState, f
         rate: [],
         description: [],
         isFinished: [],
+        isWatched: [],
+        watchedAt: [],
         external: ['Unexpected Error, try again']
       },
       message: 'Unexpected Error, try again'
@@ -145,6 +159,10 @@ export const updateAnime = async (id: string, searchParams: string, prevState: A
   const email = session?.user?.email
 
   const rates = formData.getAll('anime-rate')
+  const watchedDates = formData.getAll('anime-watched-at')
+    .map(d => d.toString().trim())
+    .filter(Boolean)
+
   const validatedFields = CreateAnimeFormSchema.safeParse({
     title: formData.get('anime-title'),
     poster: formData.get('anime-poster'),
@@ -153,7 +171,9 @@ export const updateAnime = async (id: string, searchParams: string, prevState: A
       value: formData.getAll('anime-rate-value')[index]
     })),
     description: formData.get('anime-description'),
-    isFinished: formData.get('anime-isfinished') === animeIsFinishedOptions.finished
+    isFinished: formData.get('anime-isfinished') === animeIsFinishedOptions.finished,
+    isWatched: formData.get('anime-iswatched') === animeIsWatchedOptions.watched,
+    watchedAt: watchedDates
   })
 
   if (!validatedFields.success) {
@@ -186,6 +206,8 @@ export const updateAnime = async (id: string, searchParams: string, prevState: A
           rate: [],
           description: [],
           isFinished: [],
+          isWatched: [],
+          watchedAt: [],
           external: [updatedAnime.errorMessage]
         },
         message: updatedAnime.errorMessage
@@ -200,6 +222,8 @@ export const updateAnime = async (id: string, searchParams: string, prevState: A
         rate: [],
         description: [],
         isFinished: [],
+        isWatched: [],
+        watchedAt: [],
         external: ['Unexpected Error, try again']
       },
       message: 'Unexpected Error, try again'

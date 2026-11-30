@@ -36,7 +36,7 @@ const List: React.FC<Props> = ({ addLink, addText, list, listDataTestId, editLin
                 data-testid={listDataTestId}
             >
                 {
-                    list.map(item => (
+                    list.map((item: any) => (
                         <MediaCard
                             key={item.id}
                             href={`${editLink}/${item.id}`}
@@ -44,6 +44,8 @@ const List: React.FC<Props> = ({ addLink, addText, list, listDataTestId, editLin
                             poster={item.poster}
                             rate={item.rate}
                             createdAt={item.createdAt}
+                            watchDates={item.readAt || item.watchedAt}
+                            watchDatesLabel={item.readAt ? 'Read' : 'Watched'}
                         />
                     ))
                 }

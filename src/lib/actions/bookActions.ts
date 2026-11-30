@@ -23,7 +23,8 @@ export const getBooks = async (): Promise<BooksListType | false> => {
       poster: book.poster,
       createdAt: book.createdAt,
       rate: book.rate,
-      description: book.description
+      description: book.description,
+      readAt: book.readAt || []
     }))
   } catch (err) {
     return false
@@ -47,7 +48,8 @@ export const getBookByID = async ({ id }: { id: string }): Promise<BookType | fa
       poster: book.poster,
       createdAt: book.createdAt,
       rate: book.rate,
-      description: book.description
+      description: book.description,
+      readAt: book.readAt || []
     }
   } catch (err) {
     return false
@@ -59,11 +61,16 @@ export const createBook = async (prevState: State, formData: FormData) => {
   const email = session?.user?.email
 
   const rate = formData.get('book-rate')
+  const readDates = formData.getAll('book-read-at')
+    .map(d => d.toString().trim())
+    .filter(Boolean)
+
   const validatedFields = CreateBookFormSchema.safeParse({
     title: formData.get('book-title'),
     poster: formData.get('book-poster'),
     rate: parseInt(rate?.toString() || '1'),
-    description: formData.get('book-description')
+    description: formData.get('book-description'),
+    readAt: readDates
   })
 
   if (!validatedFields.success) {
@@ -125,11 +132,16 @@ export const updateBook = async (id: string, prevState: State, formData: FormDat
   const email = session?.user?.email
 
   const rate = formData.get('book-rate')
+  const readDates = formData.getAll('book-read-at')
+    .map(d => d.toString().trim())
+    .filter(Boolean)
+
   const validatedFields = CreateBookFormSchema.safeParse({
     title: formData.get('book-title'),
     poster: formData.get('book-poster'),
     rate: parseInt(rate?.toString() || '1'),
-    description: formData.get('book-description')
+    description: formData.get('book-description'),
+    readAt: readDates
   })
 
   if (!validatedFields.success) {

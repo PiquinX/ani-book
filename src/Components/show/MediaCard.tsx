@@ -8,7 +8,10 @@ import { MediaCardProps } from '@/lib/definitions'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 
-export const MediaCard: React.FC<MediaCardProps> = ({ title, poster, rate, createdAt, href, extraInfo }) => {
+export const MediaCard: React.FC<MediaCardProps> = ({ title, poster, rate, createdAt, href, extraInfo, watchDates, watchDatesLabel }) => {
+    const validDates = (watchDates || []).filter(Boolean)
+    const latestDate = validDates.length > 0 ? validDates[validDates.length - 1] : null
+
     return (
         <Link href={href} scroll={false} className="block w-full h-full outline-none">
             <motion.div
@@ -65,8 +68,18 @@ export const MediaCard: React.FC<MediaCardProps> = ({ title, poster, rate, creat
                         {extraInfo && <div className="text-sm">{extraInfo}</div>}
                     </div>
 
-                    <div className="flex w-full justify-between text-sm select-none">
-                        Created at: <Date date={createdAt} />
+                    <div className="flex flex-col gap-1 w-full text-sm select-none">
+                        {latestDate && (
+                            <div className="flex w-full justify-between items-center text-gray-300">
+                                <span>
+                                    {watchDatesLabel || 'Watched'}{validDates.length > 1 ? ` (${validDates.length}x)` : ''}:
+                                </span>
+                                <Date date={latestDate} />
+                            </div>
+                        )}
+                        <div className="flex w-full justify-between text-gray-400">
+                            Created at: <Date date={createdAt} />
+                        </div>
                     </div>
                 </div>
             </motion.div>

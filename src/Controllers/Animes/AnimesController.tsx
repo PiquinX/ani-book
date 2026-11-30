@@ -3,7 +3,7 @@
 import { AnimesList } from '@/Components/Animes/show/AnimesList'
 import { AnimeFilters, AnimeToShowType } from '@/lib/definitions'
 import { useSearchParams } from 'next/navigation'
-import { animeIsFinishedOptionsFilter, FILTERPARAMSOPTIONS, sortOptions } from '@/lib/consts'
+import { animeIsFinishedOptionsFilter, animeIsWatchedOptionsFilter, FILTERPARAMSOPTIONS, sortOptions } from '@/lib/consts'
 import { filterAnimes, sortAnimes } from '@/lib/utils'
 import AddCard from '@/Components/show/AddCard'
 
@@ -16,6 +16,7 @@ const AnimesController = ({ animes }: { animes: AnimeToShowType[] | null }) => {
     maxSeasons: parseInt(searchParams.get(FILTERPARAMSOPTIONS.maxSeasons) || '') || null,
     rate: searchParams.get(FILTERPARAMSOPTIONS.rate) || null,
     isFinished: searchParams.get(FILTERPARAMSOPTIONS.isFinished) || animeIsFinishedOptionsFilter.default,
+    isWatched: searchParams.get(FILTERPARAMSOPTIONS.isWatched) || animeIsWatchedOptionsFilter.default,
   }
 
   if (animes) {

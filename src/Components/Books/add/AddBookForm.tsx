@@ -9,6 +9,7 @@ import { bookRateOptions } from '@/lib/consts'
 import { RateSelect } from '@/Components/Animes/edit/RateSelect'
 import { useId, useState, useEffect } from 'react'
 import SubmitButton from '@/Components/forms/SubmitButton'
+import WatchDatesHistory from '@/Components/forms/WatchDatesHistory'
 
 export default function AddBookForm({ onSuccess }: { onSuccess?: () => void }) {
   const initialState = {
@@ -74,6 +75,11 @@ export default function AddBookForm({ onSuccess }: { onSuccess?: () => void }) {
             />
           </div>
           <FormErrorMessage id='book-rate-error' errors={state?.errors?.rate} />
+
+          <WatchDatesHistory
+            name='book-read-at'
+            type='book'
+          />
 
           <TextArea
             key={description}

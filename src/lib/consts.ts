@@ -3,6 +3,17 @@ export const animeIsFinishedOptions = {
   notFinished: 'To be animated'
 }
 
+export const animeIsWatchedOptions = {
+  watched: 'Finished watching',
+  notWatched: 'Not finished watching'
+}
+
+export const animeWatchDisplayLabels = {
+  completed: 'Finished watching',
+  upToDate: 'Up to date',
+  notFinished: 'Not finished watching'
+}
+
 export const navigationLinks = [
   // { name: 'Movies', href: '/movies' },
   // { name: 'Series', href: '/series' },
@@ -48,12 +59,20 @@ export const animeIsFinishedOptionsFilter = {
   notFinished: 'To be animated'
 }
 
+export const animeIsWatchedOptionsFilter = {
+  default: 'Default',
+  completed: 'Finished watching',
+  upToDate: 'Up to date',
+  notFinished: 'Not finished watching'
+}
+
 export const FILTERPARAMSOPTIONS = {
   search: 'search',
   minSeasons: 'minseasons',
   maxSeasons: 'maxseasons',
   rate: 'rate',
   isFinished: 'isfinished',
+  isWatched: 'iswatched',
   sort: 'sortedby'
 }
 
@@ -67,4 +86,17 @@ export const EXCLUSION_KEYWORDS = [
 ]
 
 export const JIKAN_API_BASE_URL = 'https://api.jikan.moe/v4'
+export const ANILIST_API_URL = 'https://graphql.anilist.co'
 export const FETCH_DELAY_MS = 500
+
+export const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+]
+
+export const SHORT_MONTH_NAMES = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+]
+
+export const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']

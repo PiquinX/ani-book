@@ -17,7 +17,8 @@ export const CreateBookFormSchema = z.object({
   }).lte(100, {
     message: 'Rate must be lower or equal to 100'
   }),
-  description: z.string()
+  description: z.string(),
+  readAt: z.array(z.string()).optional()
 })
 
 export const CreateMovieFormSchema = z.object({
@@ -81,5 +82,7 @@ export const CreateAnimeFormSchema = z.object({
     })
   })),
   description: z.string(),
-  isFinished: z.boolean()
+  isFinished: z.boolean(),
+  isWatched: z.boolean().optional(),
+  watchedAt: z.array(z.string()).optional()
 })

@@ -8,6 +8,7 @@ export interface GeneralType {
 }
 // Books
 export interface BookType extends GeneralType {
+    readAt?: string[]
 }
 export interface BookResponseType extends Omit<BookType, 'id'> {
     _id: string
@@ -54,6 +55,8 @@ export type AnimeRate = {
 export interface AnimeType extends Omit<GeneralType, 'rate'> {
     rate: AnimeRate[]
     isFinished: boolean
+    isWatched?: boolean
+    watchedAt?: string[]
     averageRate: number
 }
 export interface AnimeResponseType extends Omit<AnimeType, 'id'> {
@@ -72,6 +75,7 @@ export type AnimeFilters = {
     maxSeasons: number | null
     rate: string | null
     isFinished: string
+    isWatched?: string
 }
 
 // Lists
@@ -96,9 +100,11 @@ export type State = {
         poster?: string[]
         rate?: string[]
         description?: string[]
+        readAt?: string[]
         external?: string[]
     }
     message?: string | null
+    success?: boolean
 }
 
 export type AnimeState = {
@@ -107,6 +113,8 @@ export type AnimeState = {
         poster?: string[]
         rate?: string[]
         isFinished?: string[]
+        isWatched?: string[]
+        watchedAt?: string[]
         description?: string[]
         external?: string[]
     }
@@ -155,6 +163,8 @@ export interface MediaCardProps {
     createdAt: string
     href: string
     extraInfo?: import('react').ReactNode
+    watchDates?: string[]
+    watchDatesLabel?: string
 }
 
 export interface AddCardProps {

@@ -5,6 +5,7 @@ import { CloseButton } from "@/Components/ui/LocalSidebar"
 import AnimeSeasonsFilter from "./animeFilters/AnimeSeasonsFilter"
 import AnimeRateFilter from "./animeFilters/AnimeRateFilter"
 import AnimeIsFinishedFilter from "./animeFilters/AnimeIsFinishedFilter"
+import AnimeIsWatchedFilter from "./animeFilters/AnimeIsWatchedFilter"
 import AnimeSort from "./animeFilters/AnimeSort"
 import { X } from "lucide-react";
 
@@ -30,6 +31,7 @@ const AnimeFilters = () => {
                 {/* <AnimeSeasonsFilter /> */}
                 <AnimeRateFilter />
                 <AnimeIsFinishedFilter />
+                <AnimeIsWatchedFilter />
                 <AnimeSort />
             </main>
             <footer className='flex items-center justify-center py-4 border-t border-[#333333]'>

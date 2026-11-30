@@ -1,5 +1,14 @@
-import { EXCLUSION_KEYWORDS, JIKAN_API_BASE_URL } from './consts';
-import { AnimeSearchResult } from './definitions';
+import {
+    ANILIST_API_URL,
+    EXCLUSION_KEYWORDS,
+    JIKAN_API_BASE_URL,
+    animeIsFinishedOptions,
+    animeIsFinishedOptionsFilter,
+    animeIsWatchedOptionsFilter,
+    animeWatchDisplayLabels,
+    sortOptions
+} from './consts';
+import { AnimeFilters, AnimeSearchResult, AnimeToShowType } from './definitions';
 
 export const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -35,11 +44,88 @@ export const parseAnimeListText = (text: string): string[] => {
     return validTitles;
 };
 
-export const fetchJikanAnime = async (query: string, limit: number = 1): Promise<AnimeSearchResult[]> => {
+export const fetchAniListAnime = async (query: string, limit: number = 5): Promise<AnimeSearchResult[]> => {
+    const gqlQuery = `
+        query ($search: String, $perPage: Int) {
+            Page(page: 1, perPage: $perPage) {
+                media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
+                    id
+                    idMal
+                    title {
+                        romaji
+                        english
+                        native
+                    }
+                    startDate {
+                        year
+                    }
+                    format
+                    coverImage {
+                        extraLarge
+                        large
+                        medium
+                    }
+                }
+            }
+        }
+    `;
+
     try {
-        const res = await fetch(`${JIKAN_API_BASE_URL}/anime?q=${encodeURIComponent(query)}&limit=${limit}`);
+        const res = await fetch(ANILIST_API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+                query: gqlQuery,
+                variables: {
+                    search: query,
+                    perPage: limit
+                }
+            })
+        });
+
         if (!res.ok) {
             return [];
+        }
+
+        const data = await res.json();
+        const mediaList = data?.data?.Page?.media || [];
+
+        return mediaList.map((anime: any) => ({
+            mal_id: anime.idMal || anime.id,
+            title: anime.title?.romaji || anime.title?.english || anime.title?.native || '',
+            title_english: anime.title?.english || anime.title?.romaji || null,
+            title_japanese: anime.title?.native || null,
+            year: anime.startDate?.year || null,
+            type: anime.format || null,
+            images: {
+                jpg: {
+                    image_url: anime.coverImage?.large || anime.coverImage?.extraLarge || '',
+                    small_image_url: anime.coverImage?.medium || anime.coverImage?.large || '',
+                    large_image_url: anime.coverImage?.extraLarge || anime.coverImage?.large || ''
+                }
+            }
+        }));
+    } catch (error) {
+        console.error('Failed to fetch anime from AniList:', error);
+        return [];
+    }
+};
+
+export const fetchJikanAnime = async (query: string, limit: number = 1): Promise<AnimeSearchResult[]> => {
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+        const res = await fetch(`${JIKAN_API_BASE_URL}/anime?q=${encodeURIComponent(query)}&limit=${limit}`, {
+            signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) {
+            return fetchAniListAnime(query, limit);
         }
         const data = await res.json();
 
@@ -60,10 +146,13 @@ export const fetchJikanAnime = async (query: string, limit: number = 1): Promise
             }
         }));
 
+        if (formattedResults.length === 0) {
+            return fetchAniListAnime(query, limit);
+        }
+
         return formattedResults;
     } catch (error) {
-        console.error('Failed to fetch anime:', error);
-        return [];
+        return fetchAniListAnime(query, limit);
     }
 };
 
@@ -106,8 +195,12 @@ export const fetchMediaData = async (query: string, limit: number = 5, type: 'an
     return [];
 };
 
-import { animeIsFinishedOptions, animeIsFinishedOptionsFilter, sortOptions } from "./consts"
-import { AnimeFilters, AnimeToShowType } from "./definitions"
+export const getAnimeWatchStatusDisplay = (isFinished: boolean, isWatched?: boolean): string => {
+    if (isWatched) {
+        return isFinished ? animeWatchDisplayLabels.completed : animeWatchDisplayLabels.upToDate;
+    }
+    return animeWatchDisplayLabels.notFinished;
+};
 
 export const getRate = (rate: string): number => {
     if (rate === 'S+') return 100
@@ -170,6 +263,10 @@ export const filterAnimes = (animes: AnimeToShowType[], filters: AnimeFilters) =
             animes = animes.filter(anime => !anime.isFinished)
         }
 
+    }
+
+    if (filters.isWatched && filters.isWatched !== animeIsWatchedOptionsFilter.default) {
+        animes = animes.filter(anime => getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched) === filters.isWatched)
     }
 
     return animes

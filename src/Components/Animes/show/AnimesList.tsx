@@ -1,5 +1,6 @@
 import { animeIsFinishedOptions } from '@/lib/consts'
 import { AnimeWithoutRate, AnimesListProps } from '@/lib/definitions'
+import { getAnimeWatchStatusDisplay } from '@/lib/utils'
 import React from 'react'
 import AddCard from '@/Components/show/AddCard'
 import { MediaCard } from '@/Components/show/MediaCard'
@@ -29,6 +30,9 @@ const Anime = ({ anime }: { anime: AnimeWithoutRate }) => {
     const searchParams = useSearchParams();
     const params = new URLSearchParams(searchParams);
 
+    const emissionLabel = anime.isFinished ? animeIsFinishedOptions.finished : animeIsFinishedOptions.notFinished;
+    const watchStatusLabel = getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched);
+
     return (
         <MediaCard
             href={`/animes/edit-anime/${anime.id}?${params.toString()}`}
@@ -36,7 +40,14 @@ const Anime = ({ anime }: { anime: AnimeWithoutRate }) => {
             poster={anime.poster}
             rate={anime.averageRate}
             createdAt={anime.createdAt}
-            extraInfo={anime.isFinished ? animeIsFinishedOptions.finished : animeIsFinishedOptions.notFinished}
+            watchDates={anime.watchedAt}
+            watchDatesLabel="Watched"
+            extraInfo={
+                <div className="flex flex-col items-end text-right leading-tight gap-0.5">
+                    <span>{emissionLabel}</span>
+                    <span className="text-xs text-gray-400 font-medium">{watchStatusLabel}</span>
+                </div>
+            }
             key={anime.id}
         />
     )

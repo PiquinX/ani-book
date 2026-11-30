@@ -25,6 +25,8 @@ export const BooksList: React.FC<Props> = ({ books }) => {
                         poster={book.poster}
                         rate={book.rate}
                         createdAt={book.createdAt}
+                        watchDates={book.readAt}
+                        watchDatesLabel="Read"
                     />
                 ))
             }

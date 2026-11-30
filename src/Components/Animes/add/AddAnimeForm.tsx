@@ -4,13 +4,14 @@ import FormErrorMessage from '@/Components/forms/FormErrorMessage'
 import { createAnime } from '@/lib/actions/animeActions'
 import TextArea from '@/Components/forms/TextArea'
 import { Select } from '@/Components/forms/Select'
-import { animeIsFinishedOptions, animeRateOptions } from '@/lib/consts'
+import { animeIsFinishedOptions, animeIsWatchedOptions, animeRateOptions } from '@/lib/consts'
 import { useState, useId, useEffect } from 'react'
 import { AnimeRate } from '@/lib/definitions'
 import EditRateValueInput from '../edit/EditRateValueInput'
 import { RateSelect } from '../edit/RateSelect'
 import AnimeSearchInput from '../AnimeTitleSelectionInput'
 import SubmitButton from '@/Components/forms/SubmitButton'
+import WatchDatesHistory from '@/Components/forms/WatchDatesHistory'
 
 export default function AddAnimeForm({ searchParams, onSuccess }: { searchParams: URLSearchParams, onSuccess?: () => void }) {
   const params = searchParams ? searchParams.toString() : ''
@@ -23,6 +24,8 @@ export default function AddAnimeForm({ searchParams, onSuccess }: { searchParams
       rate: [],
       description: [],
       isFinished: [],
+      isWatched: [],
+      watchedAt: [],
       external: []
     }
   }
@@ -129,15 +132,34 @@ export default function AddAnimeForm({ searchParams, onSuccess }: { searchParams
             <FormErrorMessage id='anime-rate-error' errors={state?.errors?.rate} />
           </div>
 
-          <div className='flex flex-col items-center'>
-            <Select
-              options={Object.values(animeIsFinishedOptions)}
-              describedBy='anime-isfinished-error'
-              name='anime-isfinished'
-              defaultValue={animeIsFinishedOptions.notFinished}
-            />
-            <FormErrorMessage id='anime-isfinished-error' errors={state?.errors?.isFinished} />
+          <div className='flex flex-col sm:flex-row items-center justify-center gap-4'>
+            <div className='flex flex-col items-center'>
+              <span className='text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold'>Emission Status</span>
+              <Select
+                options={Object.values(animeIsFinishedOptions)}
+                describedBy='anime-isfinished-error'
+                name='anime-isfinished'
+                defaultValue={animeIsFinishedOptions.notFinished}
+              />
+              <FormErrorMessage id='anime-isfinished-error' errors={state?.errors?.isFinished} />
+            </div>
+
+            <div className='flex flex-col items-center'>
+              <span className='text-xs text-gray-400 uppercase tracking-wider mb-1 font-semibold'>Your Watch Status</span>
+              <Select
+                options={Object.values(animeIsWatchedOptions)}
+                describedBy='anime-iswatched-error'
+                name='anime-iswatched'
+                defaultValue={animeIsWatchedOptions.notWatched}
+              />
+              <FormErrorMessage id='anime-iswatched-error' errors={state?.errors?.isWatched} />
+            </div>
           </div>
+
+          <WatchDatesHistory
+            name='anime-watched-at'
+            type='anime'
+          />
 
           <TextArea
             name='anime-description'
