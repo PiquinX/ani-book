@@ -63,7 +63,6 @@ export const animeIsFinishedOptionsFilter = {
 
 export const animeIsWatchedOptionsFilter = {
   default: 'Default',
-  watchedAll: 'Watched (Finished / Up to date)',
   completed: 'Finished watching',
   upToDate: 'Up to date',
   notFinished: 'Not finished watching'

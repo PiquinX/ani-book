@@ -310,11 +310,7 @@ export const filterAnimes = (animes: AnimeToShowType[], filters: AnimeFilters) =
     }
 
     if (filters.isWatched && filters.isWatched !== animeIsWatchedOptionsFilter.default) {
-        if (filters.isWatched === animeIsWatchedOptionsFilter.watchedAll) {
-            animes = animes.filter(anime => Boolean(anime.isWatched))
-        } else {
-            animes = animes.filter(anime => getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched) === filters.isWatched)
-        }
+        animes = animes.filter(anime => getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched) === filters.isWatched)
     }
 
     return animes
