@@ -85,3 +85,86 @@ function PileSkeleton() {
         </div>
     )
 }
+
+export function SettingsLoadingSkeleton() {
+    return (
+        <div className="w-full max-w-6xl mx-auto py-4 sm:py-8 px-2 sm:px-4 animate-pulse">
+            {/* Header */}
+            <div className="flex flex-col gap-3 mb-8 border-b border-[#333333] pb-6">
+                <div className="flex items-center gap-3">
+                    <div className="w-7 h-7 rounded bg-[#1a1a1a]" />
+                    <div className="w-64 sm:w-80 h-8 rounded bg-[#1a1a1a]" />
+                </div>
+                <div className="w-full max-w-xl h-4 rounded bg-[#1a1a1a]" />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8 items-start">
+                {/* Left Column: Controls */}
+                <div className="flex flex-col gap-6">
+                    {/* Presets box */}
+                    <div className="p-4 sm:p-5 rounded-lg border border-[#333333] bg-[#000000] flex flex-col gap-3">
+                        <div className="w-28 h-4 rounded bg-[#1a1a1a]" />
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div className="h-9 rounded bg-[#1a1a1a]" />
+                            <div className="h-9 rounded bg-[#1a1a1a]" />
+                            <div className="h-9 rounded bg-[#1a1a1a]" />
+                        </div>
+                    </div>
+
+                    {/* Toggle rows */}
+                    <div className="flex flex-col gap-3">
+                        <div className="w-40 h-4 rounded bg-[#1a1a1a]" />
+                        {[0, 1, 2, 3, 4, 5].map((i) => (
+                            <div
+                                key={i}
+                                className="flex items-center justify-between gap-4 p-4 rounded-md border border-[#333333] bg-[#000000]"
+                            >
+                                <div className="flex flex-col gap-2 flex-1">
+                                    <div className="w-36 h-5 rounded bg-[#1a1a1a]" />
+                                    <div className="w-64 max-w-full h-3.5 rounded bg-[#1a1a1a]" />
+                                </div>
+                                <div className="w-12 h-6 rounded-full bg-[#1a1a1a] shrink-0" />
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                        <div className="flex-1 h-11 rounded bg-[#1a1a1a]" />
+                        <div className="w-full sm:w-40 h-11 rounded bg-[#1a1a1a]" />
+                    </div>
+                </div>
+
+                {/* Right Column: Live Preview Card */}
+                <div className="lg:sticky lg:top-20 p-5 rounded-lg border border-[#333333] bg-[#000000]/80 flex flex-col items-center gap-4">
+                    <div className="flex items-center justify-between w-full max-w-[320px]">
+                        <div className="w-24 h-4 rounded bg-[#1a1a1a]" />
+                        <div className="w-28 h-8 rounded bg-[#1a1a1a]" />
+                    </div>
+
+                    <div className="w-full max-w-[320px] p-5 flex flex-col gap-5 bg-[#000000] rounded-sm border border-[#333333]">
+                        <div className="w-44 h-6 rounded bg-[#1a1a1a]" />
+                        <div className="w-full h-[360px] md:h-[400px] rounded-sm bg-[#1a1a1a]" />
+                        <div className="flex justify-between items-center">
+                            <div className="w-10 h-6 rounded bg-[#1a1a1a]" />
+                            <div className="flex flex-col items-end gap-1">
+                                <div className="w-20 h-4 rounded bg-[#1a1a1a]" />
+                                <div className="w-24 h-3 rounded bg-[#1a1a1a]" />
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <div className="flex justify-between">
+                                <div className="w-24 h-3.5 rounded bg-[#1a1a1a]" />
+                                <div className="w-20 h-3.5 rounded bg-[#1a1a1a]" />
+                            </div>
+                            <div className="flex justify-between">
+                                <div className="w-20 h-3.5 rounded bg-[#1a1a1a]" />
+                                <div className="w-20 h-3.5 rounded bg-[#1a1a1a]" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
