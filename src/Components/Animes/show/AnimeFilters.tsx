@@ -27,7 +27,7 @@ const AnimeFilters = () => {
                     <X className="text-gray-500 cursor-pointer w-7 h-7 duration-150 hover:rotate-90 hover:text-red-500 shrink-0" />
                 </CloseButton>
             </header>
-            <main className='h-full overflow-y-scroll bar'>
+            <main className='h-full overflow-y-scroll bar pb-56'>
                 {/* <AnimeSeasonsFilter /> */}
                 <AnimeRateFilter />
                 <AnimeIsFinishedFilter />

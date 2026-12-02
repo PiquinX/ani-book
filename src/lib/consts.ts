@@ -45,8 +45,10 @@ export const bookRateOptions = {
 }
 
 export const sortOptions = {
-  dateOldToNew: 'Date (Oldest to Newest)',
-  dateNewToOld: 'Date (Newest to Oldest)',
+  dateNewToOld: 'Date Added (Newest to Oldest)',
+  dateOldToNew: 'Date Added (Oldest to Newest)',
+  watchedDateNewToOld: 'Watch Date (Most Recent)',
+  watchedDateOldToNew: 'Watch Date (Oldest First)',
   rateHighToLow: 'Rate Score (High to Low)',
   rateLowToHigh: 'Rate Score (Low to High)',
   seasonsHighToLow: 'Amount of seasons (High to Low)',
@@ -61,6 +63,7 @@ export const animeIsFinishedOptionsFilter = {
 
 export const animeIsWatchedOptionsFilter = {
   default: 'Default',
+  watchedAll: 'Watched (Finished / Up to date)',
   completed: 'Finished watching',
   upToDate: 'Up to date',
   notFinished: 'Not finished watching'
@@ -100,3 +103,16 @@ export const SHORT_MONTH_NAMES = [
 ]
 
 export const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+
+export const DEFAULT_CARD_SETTINGS = {
+  showRate: true,
+  showEmissionStatus: true,
+  showWatchStatus: true,
+  showWatchDate: true,
+  showWatchCount: true,
+  showCreatedAt: true,
+  showSeasons: false,
+  alwaysColorPoster: false
+}
+
+export const CARD_SETTINGS_STORAGE_KEY = 'anibook_card_settings'

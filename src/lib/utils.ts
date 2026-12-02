@@ -241,6 +241,50 @@ export const getRateColor = (rate: number): string => {
     return ''
 }
 
+export const parseDateTimestamp = (dateStr: string): number | null => {
+    if (!dateStr) return null;
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+        const y = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const d = parseInt(parts[2], 10);
+        if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+            return new Date(y, m, d).getTime();
+        }
+    }
+    const ts = new Date(dateStr).getTime();
+    return isNaN(ts) ? null : ts;
+};
+
+export const getLatestWatchTimestamp = (dates?: string[]): number | null => {
+    if (!dates || dates.length === 0) return null;
+    const timestamps = dates
+        .filter(Boolean)
+        .map(parseDateTimestamp)
+        .filter((ts): ts is number => ts !== null);
+    if (timestamps.length === 0) return null;
+    return Math.max(...timestamps);
+};
+
+export const getLatestDateString = (dates?: string[]): string | null => {
+    if (!dates || dates.length === 0) return null;
+    const valid = dates.filter(Boolean);
+    if (valid.length === 0) return null;
+
+    let latestStr = valid[0];
+    let latestTs = parseDateTimestamp(valid[0]) ?? -Infinity;
+
+    for (let i = 1; i < valid.length; i++) {
+        const ts = parseDateTimestamp(valid[i]) ?? -Infinity;
+        if (ts >= latestTs) {
+            latestTs = ts;
+            latestStr = valid[i];
+        }
+    }
+
+    return latestStr;
+};
+
 export const filterAnimes = (animes: AnimeToShowType[], filters: AnimeFilters) => {
 
     if (filters.search) {
@@ -266,26 +310,50 @@ export const filterAnimes = (animes: AnimeToShowType[], filters: AnimeFilters) =
     }
 
     if (filters.isWatched && filters.isWatched !== animeIsWatchedOptionsFilter.default) {
-        animes = animes.filter(anime => getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched) === filters.isWatched)
+        if (filters.isWatched === animeIsWatchedOptionsFilter.watchedAll) {
+            animes = animes.filter(anime => Boolean(anime.isWatched))
+        } else {
+            animes = animes.filter(anime => getAnimeWatchStatusDisplay(anime.isFinished, anime.isWatched) === filters.isWatched)
+        }
     }
 
     return animes
 }
 
 export const sortAnimes = (animes: AnimeToShowType[], sortBy: string | null) => {
-    if (sortBy === sortOptions.dateNewToOld) {
-        animes = animes.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    } else if (sortBy === sortOptions.dateOldToNew) {
-        animes = animes.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+    const sorted = [...animes];
+
+    if (sortBy === sortOptions.dateNewToOld || sortBy === 'Date (Newest to Oldest)') {
+        sorted.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    } else if (sortBy === sortOptions.dateOldToNew || sortBy === 'Date (Oldest to Newest)') {
+        sorted.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+    } else if (sortBy === sortOptions.watchedDateNewToOld) {
+        sorted.sort((a, b) => {
+            const aTime = getLatestWatchTimestamp(a.watchedAt);
+            const bTime = getLatestWatchTimestamp(b.watchedAt);
+            if (aTime === null && bTime === null) return 0;
+            if (aTime === null) return 1;
+            if (bTime === null) return -1;
+            return bTime - aTime;
+        });
+    } else if (sortBy === sortOptions.watchedDateOldToNew) {
+        sorted.sort((a, b) => {
+            const aTime = getLatestWatchTimestamp(a.watchedAt);
+            const bTime = getLatestWatchTimestamp(b.watchedAt);
+            if (aTime === null && bTime === null) return 0;
+            if (aTime === null) return 1;
+            if (bTime === null) return -1;
+            return aTime - bTime;
+        });
     } else if (sortBy === sortOptions.rateHighToLow) {
-        animes = animes.sort((a, b) => b.averageRate - a.averageRate);
+        sorted.sort((a, b) => b.averageRate - a.averageRate);
     } else if (sortBy === sortOptions.rateLowToHigh) {
-        animes = animes.sort((a, b) => a.averageRate - b.averageRate);
+        sorted.sort((a, b) => a.averageRate - b.averageRate);
     } else if (sortBy === sortOptions.seasonsHighToLow) {
-        animes = animes.sort((a, b) => b.seasons - a.seasons);
+        sorted.sort((a, b) => b.seasons - a.seasons);
     } else if (sortBy === sortOptions.seasonsLowToHigh) {
-        animes = animes.sort((a, b) => a.seasons - b.seasons);
+        sorted.sort((a, b) => a.seasons - b.seasons);
     }
 
-    return animes;
+    return sorted;
 };

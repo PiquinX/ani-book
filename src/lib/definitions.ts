@@ -156,6 +156,17 @@ export interface ErrorModalProps {
     onClose: () => void;
 }
 
+export interface CardSettings {
+    showRate: boolean
+    showEmissionStatus: boolean
+    showWatchStatus: boolean
+    showWatchDate: boolean
+    showWatchCount: boolean
+    showCreatedAt: boolean
+    showSeasons: boolean
+    alwaysColorPoster: boolean
+}
+
 export interface MediaCardProps {
     title: string
     poster: string
@@ -163,15 +174,22 @@ export interface MediaCardProps {
     createdAt: string
     href: string
     extraInfo?: import('react').ReactNode
+    emissionStatus?: string
+    watchStatus?: string
+    seasons?: number
     watchDates?: string[]
     watchDatesLabel?: string
+    settingsOverride?: CardSettings
+    disableLink?: boolean
 }
 
 export interface AddCardProps {
     link: string
 }
 
-export type AnimeWithoutRate = Omit<AnimeType, 'rate'>
+export type AnimeWithoutRate = Omit<AnimeType, 'rate'> & {
+    seasons?: number
+}
 
 export interface AnimesListProps {
     animes: AnimeWithoutRate[]

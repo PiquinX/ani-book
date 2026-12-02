@@ -22,7 +22,7 @@ const AnimeIsWatchedFilter = () => {
     }
 
     return (
-        <div className='flex flex-col gap-4 py-6 px-4 border-b'>
+        <div className='flex flex-col gap-4 py-6 px-4 border-b border-[#333333]'>
             <div>
                 <h4 className='pb-2 border-b-2 border-black w-max'>Watch Status</h4>
             </div>

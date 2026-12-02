@@ -24,15 +24,15 @@ const AnimeIsFinishedFilter = () => {
     }
 
     return (
-        <div className='flex flex-col gap-4 py-6 px-4 border-b'>
+        <div className='flex flex-col gap-4 py-6 px-4 border-b border-[#333333]'>
             <div>
-                <h4 className='pb-2 border-b-2 border-black w-max'>Is Finished</h4>
+                <h4 className='pb-2 border-b-2 border-black w-max'>Emission Status</h4>
             </div>
             <div className='flex justify-center'>
                 <ControlledSelect
                     id={id}
                     onOptionChange={handleUpdateIsFinished}
-                    name="sort-select"
+                    name="emission-status-select"
                     width="w-full"
                     value={isFinished}
                     options={Object.values(animeIsFinishedOptionsFilter)}

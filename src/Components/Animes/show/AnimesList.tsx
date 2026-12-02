@@ -4,6 +4,7 @@ import { getAnimeWatchStatusDisplay } from '@/lib/utils'
 import React from 'react'
 import AddCard from '@/Components/show/AddCard'
 import { MediaCard } from '@/Components/show/MediaCard'
+import { useSearchParams } from 'next/navigation'
 
 export const AnimesList: React.FC<AnimesListProps> = ({ animes }) => {
     const searchParams = useSearchParams();
@@ -24,8 +25,6 @@ export const AnimesList: React.FC<AnimesListProps> = ({ animes }) => {
     )
 }
 
-import { useSearchParams } from 'next/navigation';
-
 const Anime = ({ anime }: { anime: AnimeWithoutRate }) => {
     const searchParams = useSearchParams();
     const params = new URLSearchParams(searchParams);
@@ -40,14 +39,11 @@ const Anime = ({ anime }: { anime: AnimeWithoutRate }) => {
             poster={anime.poster}
             rate={anime.averageRate}
             createdAt={anime.createdAt}
+            emissionStatus={emissionLabel}
+            watchStatus={watchStatusLabel}
+            seasons={anime.seasons}
             watchDates={anime.watchedAt}
             watchDatesLabel="Watched"
-            extraInfo={
-                <div className="flex flex-col items-end text-right leading-tight gap-0.5">
-                    <span>{emissionLabel}</span>
-                    <span className="text-xs text-gray-400 font-medium">{watchStatusLabel}</span>
-                </div>
-            }
             key={anime.id}
         />
     )
