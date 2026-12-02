@@ -209,7 +209,7 @@ export const getRate = (rate: string): number => {
     if (rate === 'B') return 83
     if (rate === 'C') return 78
     if (rate === 'D') return 70
-    if (rate === 'E') return 50
+    if (rate === 'E') return 60
     if (rate === 'F') return 45
     if (rate === "NOT RATED") return 1
     return 1
@@ -222,7 +222,7 @@ export const getRateTier = (rate: number): string => {
     if (rate >= 80) return 'B'
     if (rate >= 75) return 'C'
     if (rate >= 65) return 'D'
-    if (rate >= 55) return 'E'
+    if (rate >= 50) return 'E'
     if (rate >= 45) return 'F'
     if (rate < 45) return "NOT RATED"
     return ''
@@ -235,8 +235,8 @@ export const getRateColor = (rate: number): string => {
     if (rate >= 80) return 'text-[#ff6913]'
     if (rate >= 75) return 'text-[#f1ee2a]'
     if (rate >= 65) return 'text-[#2ffeb2]'
-    if (rate >= 55) return 'text-[#8c2dff]'
-    if (rate >= 45) return 'text-[#000000]'
+    if (rate >= 50) return 'text-[#8c2dff]'
+    if (rate >= 45) return 'text-[#9ca3af]'
     if (rate < 45) return 'text-[#ff2de6]'
     return ''
 }

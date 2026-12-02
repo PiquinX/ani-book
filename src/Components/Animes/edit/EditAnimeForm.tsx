@@ -99,7 +99,7 @@ export default function EditAnimeForm({ id, title, poster, rate, description, is
                       name='anime-rate-value'
                     />
                     <RateSelect
-                      id={selectId}
+                      id={selectId + '-' + index}
                       defaultValue={value.rate || 1}
                       describedBy='anime-rate-error'
                       name='anime-rate'
