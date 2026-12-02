@@ -23,7 +23,8 @@ export const MediaCard: React.FC<MediaCardProps> = ({
     watchDates,
     watchDatesLabel,
     settingsOverride,
-    disableLink = false
+    disableLink = false,
+    compact = false
 }) => {
     const { settings: contextSettings } = useCardSettings()
     const settings = settingsOverride ?? contextSettings
@@ -45,11 +46,13 @@ export const MediaCard: React.FC<MediaCardProps> = ({
 
     const cardContent = (
         <motion.div
-            className="w-full h-full p-5 flex flex-col gap-5 bg-[#000000] rounded-sm border border-[#333333] relative text-white"
-            initial={{ opacity: 0, scale: 0.85 }}
+            className={`w-full h-full flex flex-col bg-[#000000] rounded-sm border border-[#333333] relative text-white ${
+                compact ? 'p-3 gap-2.5' : 'p-5 gap-5'
+            }`}
+            initial={compact ? false : { opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            whileHover="hover"
-            variants={{
+            whileHover={compact ? undefined : "hover"}
+            variants={compact ? undefined : {
                 hover: {
                     scale: 1.05,
                     borderColor: '#1111FF',
@@ -61,16 +64,16 @@ export const MediaCard: React.FC<MediaCardProps> = ({
             style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
         >
             <div className="pointer-events-none contents">
-                <h4 className="truncate h-8 font-bold select-none">{title}</h4>
+                <h4 className={`truncate font-bold select-none ${compact ? 'h-5 text-sm' : 'h-8'}`}>{title}</h4>
 
-                <div className="relative w-full h-[360px] md:h-[400px] overflow-hidden">
+                <div className={`relative w-full overflow-hidden ${compact ? 'h-[104px] sm:h-[132px]' : 'h-[360px] md:h-[400px]'}`}>
                     {settings.alwaysColorPoster ? (
                         <Image
                             className="rounded-sm object-cover absolute inset-0"
                             src={poster}
                             alt={title}
                             fill
-                            sizes="(max-width: 768px) 100vw, 33vw"
+                            sizes={compact ? "320px" : "(max-width: 768px) 100vw, 33vw"}
                             style={{ backfaceVisibility: 'hidden' }}
                         />
                     ) : (
@@ -80,7 +83,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
                                 src={poster}
                                 alt={title}
                                 fill
-                                sizes="(max-width: 768px) 100vw, 33vw"
+                                sizes={compact ? "320px" : "(max-width: 768px) 100vw, 33vw"}
                                 style={{ backfaceVisibility: 'hidden' }}
                             />
                             {/* Colour layer inherits the parent's "hover" variant automatically */}
@@ -95,7 +98,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
                                     src={poster}
                                     alt=""
                                     fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    sizes={compact ? "320px" : "(max-width: 768px) 100vw, 33vw"}
                                     style={{ backfaceVisibility: 'hidden' }}
                                     aria-hidden
                                 />
@@ -107,27 +110,27 @@ export const MediaCard: React.FC<MediaCardProps> = ({
                 {showMiddleRow && (
                     <div className={`flex font-bold items-center select-none ${settings.showRate ? 'justify-between' : 'justify-start'}`}>
                         {settings.showRate && (
-                            <p className="font-bold text-lg">
+                            <p className={`font-bold ${compact ? 'text-base' : 'text-lg'}`}>
                                 <RateTier rate={rate} />
                             </p>
                         )}
                         {hasRightInfo && (
                             <div className={`flex flex-col leading-tight gap-0.5 ${settings.showRate ? 'items-end text-right' : 'items-start text-left'}`}>
-                                {showEmission && <span className="text-sm">{emissionStatus}</span>}
-                                {showWatch && <span className="text-xs text-gray-400 font-medium">{watchStatus}</span>}
+                                {showEmission && <span className={compact ? 'text-xs' : 'text-sm'}>{emissionStatus}</span>}
+                                {showWatch && <span className={`${compact ? 'text-[11px]' : 'text-xs'} text-gray-400 font-medium`}>{watchStatus}</span>}
                                 {showSeasons && (
-                                    <span className="text-xs text-gray-500 font-medium">
+                                    <span className={`${compact ? 'text-[11px]' : 'text-xs'} text-gray-500 font-medium`}>
                                         {seasons} {seasons === 1 ? 'season' : 'seasons'}
                                     </span>
                                 )}
-                                {extraInfo && <div className="text-sm">{extraInfo}</div>}
+                                {extraInfo && <div className={compact ? 'text-xs' : 'text-sm'}>{extraInfo}</div>}
                             </div>
                         )}
                     </div>
                 )}
 
                 {showFooter && (
-                    <div className="flex flex-col gap-1 w-full text-sm select-none">
+                    <div className={`flex flex-col w-full select-none ${compact ? 'gap-0.5 text-xs' : 'gap-1 text-sm'}`}>
                         {showWatchDateRow && latestDate && (
                             <div className="flex w-full justify-between items-center text-gray-300">
                                 <span>

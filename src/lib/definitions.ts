@@ -181,6 +181,7 @@ export interface MediaCardProps {
     watchDatesLabel?: string
     settingsOverride?: CardSettings
     disableLink?: boolean
+    compact?: boolean
 }
 
 export interface AddCardProps {
